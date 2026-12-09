@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ТЕХПРО — инструмент и оборудование для профи</title>
+<meta name="description" content="Электроинструмент, расходники и оборудование. Остатки на складах в реальном времени, оптовые цены для компаний, синхронизация с 1С.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--y:#FFD60A;--k:#121212;--g1:#F4F4F2;--g2:#E6E6E3;--mut:#6E6E6A;--ok:#17A34A;--warn:#E58A00;--no:#D93A2B}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--g1);color:var(--k);font:400 15px/1.5 Inter,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.03em;line-height:1.05}p{margin:0}a{color:inherit}
+.mono{font:500 12px 'JetBrains Mono',monospace}
+.w{max-width:1400px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--y);color:var(--k);border:0;border-radius:8px;padding:13px 20px;font:700 14px Inter;cursor:pointer;text-decoration:none;transition:.15s}
+.btn:hover{background:#FFC800}.btn.k{background:var(--k);color:#fff}.btn.k:hover{background:#333}.btn.g{background:#fff;border:1.5px solid var(--g2)}
+.top{background:var(--k);color:#BDBDB8;font-size:13px}.top .w{display:flex;justify-content:space-between;gap:16px;height:36px;align-items:center}
+.top b{color:var(--y)}
+header{background:var(--k);color:#fff;position:sticky;top:0;z-index:30;border-top:1px solid #2A2A2A}
+.hd{display:flex;align-items:center;gap:20px;height:70px}
+.logo{display:flex;align-items:center;gap:8px;font:900 24px Inter;text-decoration:none;letter-spacing:-.04em}
+.logo i{background:var(--y);color:var(--k);font-style:normal;padding:2px 7px;border-radius:4px}
+.cat-b{display:flex;align-items:center;gap:8px}
+.srch{flex:1;display:flex;background:#fff;border-radius:8px;overflow:hidden;position:relative}
+.srch input{flex:1;border:0;padding:0 16px;font:400 15px Inter;outline:none;min-width:0;height:46px}
+.sug{position:absolute;top:50px;left:0;right:0;background:#fff;color:var(--k);border-radius:8px;box-shadow:0 20px 40px rgba(0,0,0,.2);display:none;max-height:360px;overflow:auto;z-index:5}
+.sug a{display:grid;grid-template-columns:1fr auto;gap:10px;padding:10px 16px;text-decoration:none;border-bottom:1px solid var(--g1);font-size:14px}.sug a:hover{background:var(--g1)}
+.mode{display:flex;background:#2A2A2A;border-radius:8px;padding:3px}.mode button{border:0;background:none;color:#BDBDB8;padding:8px 12px;border-radius:6px;font:600 13px Inter;cursor:pointer}.mode button.on{background:var(--y);color:var(--k)}
+.cartb{position:relative;display:flex;align-items:center;gap:8px;background:none;border:0;color:#fff;font:600 14px Inter;cursor:pointer}
+.cartb b{background:var(--y);color:var(--k);border-radius:10px;min-width:20px;height:20px;display:grid;place-items:center;font-size:12px;padding:0 5px}
+.hero{display:grid;grid-template-columns:2fr 1fr;gap:16px;padding-top:20px;padding-bottom:20px}
+.hb{background:var(--y);border-radius:16px;padding:44px;position:relative;overflow:hidden;min-height:340px;display:flex;flex-direction:column;justify-content:space-between}
+.hb h1{font-size:clamp(34px,4.2vw,62px);max-width:66%;position:relative;z-index:1}
+.hb svg{position:absolute;right:-20px;bottom:-40px;width:34%;max-width:330px}
+.sync{background:var(--k);color:#fff;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.sync .st{display:flex;align-items:center;gap:8px;font-weight:600}.dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(23,163,74,.6);animation:pl 1.6s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 10px rgba(23,163,74,0)}}
+.log{flex:1;background:#1E1E1E;border-radius:10px;padding:12px;font:500 12px/1.7 'JetBrains Mono';color:#9A9A95;overflow:hidden;height:180px;display:flex;flex-direction:column;justify-content:flex-end}
+.log div{animation:in .4s}.log b{color:var(--y);font-weight:500}.log em{color:#6CD38F;font-style:normal}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kp div{background:#1E1E1E;border-radius:8px;padding:10px}.kp b{display:block;font-size:20px}.kp span{font-size:11px;color:#9A9A95}
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.cats button{background:#fff;border:1.5px solid transparent;border-radius:12px;padding:16px;text-align:left;cursor:pointer;font:700 15px Inter;display:flex;flex-direction:column;gap:30px;transition:.15s}
+.cats button:hover{border-color:var(--k)}.cats button.on{background:var(--k);color:#fff}.cats small{font:500 12px Inter;color:var(--mut)}.cats button.on small{color:#BDBDB8}
+section{padding:30px 0}
+.bar2{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 12px;flex-wrap:wrap}
+.bar2 h2{font-size:28px}
+.tg{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.tg label{display:flex;align-items:center;gap:6px;background:#fff;border-radius:8px;padding:9px 12px;font-weight:500;cursor:pointer;font-size:14px}
+.tg input{accent-color:var(--k)}
+.vw button{border:1.5px solid var(--g2);background:#fff;border-radius:8px;width:40px;height:40px;cursor:pointer}.vw button.on{border-color:var(--k)}
+/* таблица */
+.tbl{background:#fff;border-radius:14px;overflow:hidden}
+.row{display:grid;grid-template-columns:70px 1.8fr 120px 1.3fr 130px 150px;gap:14px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--g1)}
+.row.h{background:var(--g1);font-size:12px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:10px 16px}
+.row .im{width:70px;height:56px;background:var(--g1);border-radius:8px;display:grid;place-items:center}.row .im svg{width:80%;height:80%}
+.row .nm b{display:block;font-weight:600;font-size:15px;cursor:pointer}.row .nm b:hover{text-decoration:underline}.row .nm span{color:var(--mut);font-size:12px}
+.stk{display:grid;gap:3px;font-size:12px}.stk div{display:flex;justify-content:space-between;gap:8px}.stk i{font-style:normal;font-weight:600}
+.stk .ok{color:var(--ok)}.stk .lo{color:var(--warn)}.stk .no{color:var(--no)}
+.flash{animation:fl 1.2s}@keyframes fl{0%{background:#FFF4B8}100%{background:transparent}}
+.pr b{font-size:17px;display:block}.pr s{color:var(--mut);font-size:12px}.pr .opt{color:var(--ok);font-size:12px;font-weight:600}
+.qa{display:flex;gap:6px}.qa input{width:52px;border:1.5px solid var(--g2);border-radius:8px;text-align:center;font:600 14px Inter;padding:10px 0;outline:none}
+.qa button{flex:1}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.card{background:#fff;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.card .im{aspect-ratio:4/3;background:var(--g1);border-radius:10px;display:grid;place-items:center}.card .im svg{width:60%;height:60%}
+.card .nm b{font-weight:600;cursor:pointer}.card .nm span{color:var(--mut);font-size:12px;display:block}
+.card .ft{display:flex;justify-content:space-between;align-items:flex-end;margin-top:auto;gap:8px}
+.hide{display:none!important}
+/* быстрый заказ */
+.quick{display:grid;grid-template-columns:1fr 1.4fr;gap:16px}
+.qbox{background:#fff;border-radius:16px;padding:28px}
+.qbox textarea{width:100%;border:1.5px solid var(--g2);border-radius:10px;padding:12px;font:500 14px/1.7 'JetBrains Mono';outline:none;resize:vertical;margin:14px 0}
+.qres{font-size:14px;display:grid;gap:4px;margin-top:10px}.qres div{display:flex;justify-content:space-between;padding:6px 10px;border-radius:6px;background:var(--g1)}.qres .bad{background:#FDECEA;color:var(--no)}
+.how{background:var(--k);color:#fff;border-radius:16px;padding:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.how h3{grid-column:1/-1;font-size:28px}.how div{background:#1E1E1E;border-radius:12px;padding:18px}.how b{color:var(--y);font:500 13px 'JetBrains Mono'}.how p{color:#BDBDB8;font-size:14px;margin-top:6px}.how h4{margin:6px 0 0;font-size:17px}
+/* корзина */
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(480px,100%);background:#fff;z-index:60;transform:translateX(100%);transition:transform .35s;display:flex;flex-direction:column}
+.dr.op{transform:none;box-shadow:-20px 0 60px rgba(0,0,0,.2)}
+.dr .h{display:flex;justify-content:space-between;align-items:center;padding:20px;background:var(--k);color:#fff}
+.dr .l{flex:1;overflow:auto;padding:6px 20px}
+.ci{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--g1);font-size:14px}.ci b{display:block}.ci small{color:var(--mut)}
+.ci input{width:56px;border:1.5px solid var(--g2);border-radius:6px;padding:6px;text-align:center;font:600 14px Inter}
+.dr .f{padding:20px;border-top:1px solid var(--g2);display:grid;gap:10px}
+.dr .f input,.dr .f select{border:1.5px solid var(--g2);border-radius:8px;padding:12px;font:400 14px Inter;outline:none}.dr .f .err{border-color:var(--no)}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:20px}
+.bgk{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:55;display:none}.bgk.op{display:block}
+.steps{display:grid;gap:10px;padding:20px}.steps div{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:10px;background:var(--g1);opacity:.35;transition:.4s}.steps div.on{opacity:1}
+.steps i{width:28px;height:28px;border-radius:50%;background:var(--g2);display:grid;place-items:center;font-style:normal;flex:none;font-weight:700}.steps div.on i{background:var(--ok);color:#fff}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,100px);background:var(--k);color:#fff;border-radius:10px;padding:12px 18px;z-index:80;transition:.3s;font-size:14px;border-left:4px solid var(--y)}.toast.op{transform:translate(-50%,0)}
+footer{background:var(--k);color:#9A9A95;padding:30px 0;margin-top:40px;font-size:13px}footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:1100px){.row{grid-template-columns:60px 1.6fr 1.2fr 130px 140px}.row .sku{display:none}.cats{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:860px){.hd{flex-wrap:wrap;height:auto;padding:12px 0;gap:10px}.srch{order:5;flex-basis:100%}.cartb span{display:none}.hd .mode{margin-left:auto}
+ .hero,.quick{grid-template-columns:1fr}.hb{padding:28px;min-height:280px}.hb svg{width:52%}.how{grid-template-columns:1fr}
+ .row.h{display:none}.row{grid-template-columns:60px 1fr;gap:8px 12px}.row .im{grid-row:span 2;width:60px}.row .stk,.row .pr,.row .qa,.row>.btn{grid-column:2}.hb h1{max-width:80%}
+ .grid{grid-template-columns:1fr 1fr}.top .hide-m{display:none}}
+@media(max-width:520px){.cats{grid-template-columns:1fr 1fr}.cats button{gap:14px;padding:12px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><span class="hide-m">Белград · Нови-Сад · Ниш — 3 склада, самовывоз через 30 минут</span><span>Остатки синхронизированы с 1С: <b id="lastSync">только что</b></span></div></div>
+<header><div class="w hd"><a class="logo" href="#"><i>ТЕХ</i>ПРО</a>
+<div class="srch"><input id="q" placeholder="Поиск по названию или артикулу, например DRL-18" aria-label="Поиск" autocomplete="off"><button class="btn" style="border-radius:0">Найти</button><div class="sug" id="sug"></div></div>
+<div class="mode" id="mode" title="Цены"><button class="on" data-m="r">Розница</button><button data-m="b">Опт B2B</button></div>
+<button class="cartb" id="cb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 4h3l2 12h11l2-8H7"/><circle cx="10" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><span>Корзина</span><b id="cn">0</b></button></div></header>
+<main class="w">
+<div class="hero">
+ <div class="hb"><div><span class="mono" style="background:var(--k);color:var(--y);padding:4px 8px;border-radius:4px">B2B · B2C · 1С</span><h1 style="margin-top:18px">Инструмент в наличии — видно до штуки</h1></div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1"><a class="btn k" href="#cat">Каталог</a><a class="btn g" href="#quick">Заказ по артикулам</a></div>
+ <svg viewBox="0 0 300 300"><rect x="40" y="80" width="170" height="80" rx="16" fill="#121212"/><rect x="200" y="100" width="70" height="40" rx="6" fill="#3A3A3A"/><rect x="262" y="112" width="34" height="16" fill="#9A9A95"/><path d="M90 160 L70 270 H140 L130 160Z" fill="#121212"/><rect x="66" y="250" width="80" height="40" rx="8" fill="#FFD60A" stroke="#121212" stroke-width="6"/><rect x="60" y="96" width="90" height="10" rx="5" fill="#FFD60A"/></svg></div>
+ <div class="sync"><div class="st"><span class="dot"></span>Обмен с 1С:Предприятие · онлайн</div><div class="log" id="log"></div>
+ <div class="kp"><div><b id="k1">1 284</b><span>позиций</span></div><div><b id="k2">3</b><span>склада</span></div><div><b id="k3">0</b><span>обновлений</span></div></div></div>
+</div>
+
+<section id="cat"><div class="cats" id="cats"></div>
+<div class="bar2"><h2 id="ct">Все товары</h2><div class="tg"><label><input type="checkbox" id="fin"> Только в наличии</label><label><input type="checkbox" id="fbg"> Есть в Белграде</label>
+<select id="so" style="border:0;border-radius:8px;padding:10px;font:500 14px Inter"><option value="pop">По популярности</option><option value="lo">Дешевле</option><option value="hi">Дороже</option><option value="st">По остатку</option></select>
+<span class="vw"><button class="on" data-v="t" aria-label="Таблица">☰</button> <button data-v="g" aria-label="Плитка">▦</button></span></div></div>
+<div class="tbl" id="tbl"></div><div class="grid hide" id="grd"></div></section>
+
+<section id="quick"><div class="quick">
+<div class="qbox"><h2 style="font-size:26px">Быстрый заказ по артикулам</h2><p style="color:var(--mut);margin-top:6px">Вставьте список из Excel или 1С: «артикул количество» — по строке на позицию.</p>
+<textarea id="qt" rows="5">DRL-18 2
+DSC-125 5
+BIT-SET 10
+XXX-000 1</textarea><button class="btn k" id="qgo">Проверить и добавить</button><div class="qres" id="qr"></div></div>
+<div class="how"><h3>Как работает интеграция</h3><div><b>01 · 1С → сайт</b><h4>Остатки и цены</h4><p>Каждые 5 минут сайт забирает остатки по 3 складам и прайс по типам цен.</p></div><div><b>02 · сайт → 1С</b><h4>Заказы</h4><p>Заказ сразу создаётся в 1С документом «Заказ клиента» с резервом.</p></div><div><b>03 · CRM</b><h4>Клиенты и статусы</h4><p>Менеджер видит заказ в CRM, клиент — статус в личном кабинете и в Viber.</p></div></div>
+</div></section>
+</main>
+<footer><div class="w"><span>© 2026 ТЕХПРО d.o.o. · Белград</span><span>Демо-проект студии noise. Компания вымышленная.</span></div></footer>
+
+<div class="bgk" id="bgk"></div>
+<aside class="dr" id="dr"><div class="h"><h3 style="font-size:22px" id="dh">Корзина</h3><button class="btn" style="padding:8px 12px" id="dx" aria-label="Закрыть">✕</button></div>
+<div id="cv" style="display:flex;flex-direction:column;flex:1;min-height:0"><div class="l" id="cl"></div>
+<div class="f" id="cf"><div style="display:flex;justify-content:space-between;font-size:14px;color:var(--mut)"><span id="cmode"></span><span id="cw"></span></div><div class="tot"><span>Итого</span><span id="ctot"></span></div>
+<input placeholder="Компания / ФИО*" required><input placeholder="Телефон*" required><select id="wh"><option>Самовывоз — Белград (Земун)</option><option>Самовывоз — Нови-Сад</option><option>Самовывоз — Ниш</option><option>Доставка по Сербии</option></select>
+<button class="btn" id="ord">Оформить заказ</button></div></div>
+<div class="steps hide" id="steps"></div></aside>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const CAT=[['all','Все товары'],['drill','Дрели и шуруповёрты'],['grind','Шлифмашины'],['saw','Пилы'],['meas','Измерения'],['cons','Расходники']];
+const ICO={drill:'<svg viewBox="0 0 100 100"><rect x="14" y="26" width="56" height="26" rx="6" fill="#121212"/><rect x="68" y="32" width="18" height="14" fill="#555"/><rect x="84" y="37" width="12" height="4" fill="#999"/><path d="M30 52 L24 88 H48 L44 52Z" fill="#121212"/><rect x="22" y="80" width="28" height="12" rx="3" fill="#FFD60A"/></svg>',
+grind:'<svg viewBox="0 0 100 100"><rect x="8" y="40" width="64" height="20" rx="10" fill="#121212"/><circle cx="76" cy="50" r="20" fill="#999"/><circle cx="76" cy="50" r="6" fill="#121212"/><rect x="20" y="34" width="20" height="8" fill="#FFD60A"/></svg>',
+saw:'<svg viewBox="0 0 100 100"><circle cx="50" cy="56" r="30" fill="#BDBDB8"/><circle cx="50" cy="56" r="8" fill="#121212"/><path d="M20 40 h60 v-14 a10 10 0 0 0 -10 -10 h-30 a10 10 0 0 0 -10 10z" fill="#121212"/><rect x="30" y="18" width="40" height="6" fill="#FFD60A"/></svg>',
+meas:'<svg viewBox="0 0 100 100"><rect x="14" y="30" width="72" height="40" rx="8" fill="#FFD60A" stroke="#121212" stroke-width="4"/><rect x="24" y="40" width="34" height="20" fill="#121212"/><circle cx="72" cy="50" r="6" fill="#121212"/></svg>',
+cons:'<svg viewBox="0 0 100 100"><rect x="18" y="24" width="64" height="52" rx="6" fill="#121212"/>'+[0,1,2,3,4,5].map(i=>`<rect x="${26+i*9}" y="34" width="5" height="32" fill="#FFD60A"/>`).join('')+'</svg>'};
+const P=[['DRL-18','Шуруповёрт аккум. 18V, 2 АКБ','drill',18900,'PRO',96],['DRL-12','Дрель-шуруповёрт 12V компакт','drill',9900,'HOME',88],['HMR-26','Перфоратор SDS-plus 800 Вт','drill',16400,'PRO',84],['IMP-18','Гайковёрт ударный 18V','drill',21500,'PRO',61],
+['DSC-125','УШМ 125 мм, 1100 Вт','grind',8900,'PRO',99],['DSC-230','УШМ 230 мм, 2200 Вт','grind',14900,'PRO',57],['ORB-150','Эксцентриковая шлифмашина','grind',11200,'HOME',49],
+['CRC-190','Циркулярная пила 190 мм','saw',17900,'PRO',72],['JIG-80','Лобзик маятниковый 750 Вт','saw',8400,'HOME',66],['MTR-254','Торцовочная пила 254 мм','saw',42900,'PRO',40],
+['LSR-30','Лазерный уровень 30 м, зелёный луч','meas',13900,'PRO',81],['DST-60','Дальномер 60 м','meas',5900,'HOME',75],
+['BIT-SET','Набор бит 32 шт.','cons',1490,'PRO',93],['DSK-125','Диск отрезной 125 мм, уп. 10','cons',1190,'PRO',90],['DRB-SDS','Набор буров SDS 5–12 мм','cons',2390,'PRO',70],['SND-150','Круги шлифовальные, уп. 50','cons',1690,'HOME',58]]
+ .map((r,i)=>{const s=(i*37)%23;return {i,sku:r[0],n:r[1],c:r[2],p:r[3],ln:r[4],pop:r[5],st:[Math.max(0,(s*3)%41-4),(s*5)%17,(s*7)%9]}});
+const WH=['Белград','Нови-Сад','Ниш'];
+let mode='r',cat='all',fin=false,fbg=false,so='pop',view='t';const cart=new Map();
+const price=p=>mode==='b'?Math.round(p.p*.82/10)*10:p.p;
+const fmt=n=>n.toLocaleString('ru-RU')+' RSD';
+const tot=p=>p.st.reduce((a,b)=>a+b,0);
+const sc=n=>n===0?'no':n<5?'lo':'ok';
+$('cats').innerHTML=CAT.map(([k,t],i)=>`<button data-c="${k}" class="${i?'':'on'}">${t}<small>${k==='all'?P.length:P.filter(p=>p.c===k).length} позиций</small></button>`).join('');
+function list(){let L=P.filter(p=>(cat==='all'||p.c===cat)&&(!fin||tot(p)>0)&&(!fbg||p.st[0]>0));L.sort((a,b)=>so==='lo'?a.p-b.p:so==='hi'?b.p-a.p:so==='st'?tot(b)-tot(a):b.pop-a.pop);return L}
+function stk(p){return `<div class="stk" id="s${p.i}">${p.st.map((n,j)=>`<div><span>${WH[j]}</span><i class="${sc(n)}">${n?n+' шт':'нет'}</i></div>`).join('')}</div>`}
+function pr(p){return `<div class="pr"><b>${fmt(price(p))}</b>${mode==='b'?`<s>${fmt(p.p)}</s> <span class="opt">−18% опт</span>`:`<span style="font-size:12px;color:var(--mut)">с НДС</span>`}</div>`}
+function qa(p){return tot(p)?`<div class="qa"><input type="number" min="1" value="1" id="q${p.i}" aria-label="Количество"><button class="btn" data-a="${p.i}">В корзину</button></div>`:`<button class="btn g" data-n="${p.i}">Сообщить о поступлении</button>`}
+function draw(){const L=list();
+ $('tbl').innerHTML=`<div class="row h"><span></span><span>Товар</span><span class="sku">Артикул</span><span>Остаток по складам</span><span>Цена</span><span></span></div>`+L.map(p=>`<div class="row"><div class="im">${ICO[p.c]}</div><div class="nm"><b>${p.n}</b><span>${p.ln} · ${p.sku}</span></div><span class="mono sku">${p.sku}</span>${stk(p)}${pr(p)}${qa(p)}</div>`).join('');
+ $('grd').innerHTML=L.map(p=>`<div class="card"><div class="im">${ICO[p.c]}</div><div class="nm"><b>${p.n}</b><span>${p.sku}</span></div>${stk(p)}<div class="ft">${pr(p)}</div>${qa(p)}</div>`).join('');
+ $('ct').textContent=CAT.find(c=>c[0]===cat)[1]+' · '+L.length}
+$('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;$('cats').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw()};
+$('fin').onchange=e=>{fin=e.target.checked;draw()};$('fbg').onchange=e=>{fbg=e.target.checked;draw()};$('so').onchange=e=>{so=e.target.value;draw()};
+document.querySelector('.vw').onclick=e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;document.querySelectorAll('.vw button').forEach(x=>x.classList.toggle('on',x===b));$('tbl').classList.toggle('hide',view!=='t');$('grd').classList.toggle('hide',view!=='g')};
+$('mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;$('mode').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw();cartDraw();toast(mode==='b'?'Включены оптовые цены (тип цен «Опт» из 1С)':'Розничные цены')};
+function toast(t){$('toast').textContent=t;$('toast').classList.add('op');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('op'),2400)}
+function add(i,k){const p=P[i],have=tot(p),cur=cart.get(i)||0;if(cur+k>have){toast(`Доступно только ${have} шт. ${p.sku}`);k=have-cur;if(k<=0)return}cart.set(i,cur+k);$('cn').textContent=[...cart.values()].reduce((a,b)=>a+b,0);cartDraw()}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(a){const i=+a.dataset.a;add(i,Math.max(1,+$('q'+i)?.value||1));toast('Добавлено: '+P[+a.dataset.a].n)}
+ const n=e.target.closest('[data-n]');if(n){n.textContent='✓ Подписаны';n.disabled=true;toast('Пришлём уведомление, когда '+P[+n.dataset.n].sku+' поступит на склад')}});
+/* поиск */
+$('q').oninput=()=>{const q=$('q').value.trim().toLowerCase();if(q.length<2){$('sug').style.display='none';return}const L=P.filter(p=>(p.n+' '+p.sku).toLowerCase().includes(q)).slice(0,6);
+ $('sug').innerHTML=L.length?L.map(p=>`<a href="#cat" data-s="${p.i}"><span><b class="mono">${p.sku}</b> ${p.n}</span><span>${fmt(price(p))}</span></a>`).join(''):'<a>Ничего не найдено</a>';$('sug').style.display='block'};
+$('sug').onclick=e=>{const a=e.target.closest('[data-s]');if(!a)return;const p=P[+a.dataset.s];cat=p.c;$('cats').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.c===cat));draw();$('sug').style.display='none';$('q').value='';setTimeout(()=>{const el=$('s'+p.i)?.closest('.row,.card');if(el){el.classList.add('flash');el.scrollIntoView({block:'center'})}},50)};
+document.addEventListener('click',e=>{if(!e.target.closest('.srch'))$('sug').style.display='none'});
+/* лог синхронизации */
+let upd=0;const lg=$('log');
+function log(h){const t=new Date().toLocaleTimeString('ru-RU');lg.insertAdjacentHTML('beforeend',`<div>[${t}] ${h}</div>`);while(lg.children.length>8)lg.firstChild.remove()}
+log('Подключение к <b>1С:УТ 11.5</b> … <em>OK</em>');log('Загружено <b>1 284</b> позиций, 3 склада');log('Типы цен: Розница, Опт · <em>OK</em>');
+function tick(){const p=P[Math.floor(Math.random()*P.length)],j=Math.floor(Math.random()*3),d=Math.random()<.6?-1-Math.floor(Math.random()*2):3+Math.floor(Math.random()*5);
+ p.st[j]=Math.max(0,p.st[j]+d);upd++;$('k3').textContent=upd;$('lastSync').textContent=new Date().toLocaleTimeString('ru-RU');
+ log(`Остаток <b>${p.sku}</b> · ${WH[j]}: ${d>0?'<em>+'+d+'</em>':d} → ${p.st[j]}`);
+ const el=$('s'+p.i);if(el){const n=document.createElement('div');n.innerHTML=stk(p);el.replaceWith(n.firstChild);const nn=$('s'+p.i);nn.classList.add('flash')}}
+setInterval(tick,2600);
+/* быстрый заказ */
+$('qgo').onclick=()=>{const out=$('qt').value.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>{const [sku,k]=s.split(/[\s;,\t]+/);const p=P.find(x=>x.sku===sku.toUpperCase());return {sku,k:+k||1,p}});
+ $('qr').innerHTML=out.map(o=>o.p?(tot(o.p)?`<div><span><b class="mono">${o.p.sku}</b> ${o.p.n} × ${Math.min(o.k,tot(o.p))}</span><span>✓</span></div>`:`<div class="bad"><span>${o.sku} — нет в наличии</span><span>✕</span></div>`):`<div class="bad"><span>${o.sku} — артикул не найден</span><span>✕</span></div>`).join('');
+ let n=0;out.forEach(o=>{if(o.p&&tot(o.p)){add(o.p.i,o.k);n++}});toast(`Добавлено позиций: ${n} из ${out.length}`)};
+/* корзина */
+function cartDraw(){const L=[...cart];const s=L.reduce((a,[i,k])=>a+price(P[i])*k,0);
+ $('cl').innerHTML=L.length?L.map(([i,k])=>`<div class="ci"><div><b>${P[i].n}</b><small class="mono">${P[i].sku} · ${fmt(price(P[i]))}</small></div><input type="number" min="0" value="${k}" data-c="${i}" aria-label="Количество"><b>${fmt(price(P[i])*k)}</b></div>`).join(''):'<p style="padding:50px 0;text-align:center;color:var(--mut)">Корзина пуста</p>';
+ $('cf').style.display=L.length?'grid':'none';$('ctot').textContent=fmt(s);$('cmode').textContent=mode==='b'?'Цены: опт B2B':'Цены: розница';$('cw').textContent=L.reduce((a,[i,k])=>a+k,0)+' шт'}
+$('cl').onchange=e=>{const i=+e.target.dataset.c;let v=Math.max(0,+e.target.value);const h=tot(P[i]);if(v>h){v=h;toast('Доступно '+h+' шт')}v?cart.set(i,v):cart.delete(i);$('cn').textContent=[...cart.values()].reduce((a,b)=>a+b,0);cartDraw()};
+const openC=()=>{cartDraw();$('dr').classList.add('op');$('bgk').classList.add('op')},closeC=()=>{$('dr').classList.remove('op');$('bgk').classList.remove('op')};
+$('cb').onclick=openC;$('dx').onclick=closeC;$('bgk').onclick=closeC;
+$('ord').onclick=()=>{let ok=true;$('cf').querySelectorAll('[required]').forEach(x=>{const b=!x.value.trim();x.classList.toggle('err',b);if(b)ok=false});if(!ok)return;
+ const n='ЗК-'+Math.floor(1e4+Math.random()*9e4);$('cv').style.display='none';$('dh').textContent='Заказ '+n;const S=$('steps');S.classList.remove('hide');
+ const st=[['Заказ создан на сайте',n],['Передан в 1С: «Заказ клиента»','Документ '+n+' проведён'],['Товар зарезервирован',$('wh').value.replace('Самовывоз — ','Склад ')],['Сделка создана в CRM','Менеджер: Милош Јовић'],['Уведомление отправлено','Viber и e-mail клиенту']];
+ S.innerHTML=st.map(([a,b],j)=>`<div id="st${j}"><i>${j+1}</i><span><b style="display:block">${a}</b><span class="mono" style="color:var(--mut)">${b}</span></span></div>`).join('')+'<p style="font-size:12px;color:var(--mut)">Демо: показан сценарий обмена с 1С и CRM, реальные данные не передаются.</p>';
+ st.forEach((_,j)=>setTimeout(()=>{$('st'+j).classList.add('on');$('st'+j).querySelector('i').textContent='✓';log(`Заказ <b>${n}</b>: ${st[j][0].toLowerCase()} · <em>OK</em>`)},500+j*700));
+ [...cart].forEach(([i,k])=>{let r=k;for(let j=0;j<3&&r>0;j++){const t=Math.min(P[i].st[j],r);P[i].st[j]-=t;r-=t}});cart.clear();$('cn').textContent=0;setTimeout(draw,4000)};
+draw();cartDraw();
+</script>
+</body>
+</html>
