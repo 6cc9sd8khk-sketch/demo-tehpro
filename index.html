@@ -33,7 +33,9 @@ header{background:var(--k);color:#fff;position:sticky;top:0;z-index:30;border-to
 .hero{display:grid;grid-template-columns:2fr 1fr;gap:16px;padding-top:20px;padding-bottom:20px}
 .hb{background:var(--y);border-radius:16px;padding:44px;position:relative;overflow:hidden;min-height:340px;display:flex;flex-direction:column;justify-content:space-between}
 .hb h1{font-size:clamp(34px,4.2vw,62px);max-width:66%;position:relative;z-index:1}
-.hb svg{position:absolute;right:-20px;bottom:-40px;width:34%;max-width:330px}
+.hb h1{margin-bottom:24px}.hb .hdr{position:absolute;right:2%;bottom:-8%;height:118%;mix-blend-mode:multiply;transform:rotate(-8deg)}
+.cats button{padding:0 0 16px!important;overflow:hidden;gap:12px!important}.cats button>i{display:block;height:84px;background-size:cover;background-position:center;filter:grayscale(.2)}.cats button>span,.cats button>small{padding:0 16px}
+.pro{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:200px 200px;gap:10px}.pro figure{margin:0;border-radius:16px;overflow:hidden;position:relative}.pro img{width:100%;height:100%;object-fit:cover;display:block}.pro .p1{grid-row:span 2}.pro .p1 div{position:absolute;inset:auto 0 0 0;padding:28px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff}.pro .p1 h2{font-size:clamp(26px,2.8vw,40px)}.pro .p1 p{color:#ddd;margin-top:6px}.pro .p1 b{background:var(--y);color:var(--k);padding:0 6px}.pro figcaption{position:absolute;left:12px;bottom:12px;background:var(--y);color:var(--k);font:700 13px Inter;padding:5px 9px;border-radius:6px}
 .sync{background:var(--k);color:#fff;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px}
 .sync .st{display:flex;align-items:center;gap:8px;font-weight:600}.dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(23,163,74,.6);animation:pl 1.6s infinite}
 @keyframes pl{70%{box-shadow:0 0 0 10px rgba(23,163,74,0)}}
@@ -95,6 +97,7 @@ footer{background:var(--k);color:#9A9A95;padding:30px 0;margin-top:40px;font-siz
  .hero,.quick{grid-template-columns:1fr}.hb{padding:28px;min-height:280px}.hb svg{width:52%}.how{grid-template-columns:1fr}
  .row.h{display:none}.row{grid-template-columns:60px 1fr;gap:8px 12px}.row .im{grid-row:span 2;width:60px}.row .stk,.row .pr,.row .qa,.row>.btn{grid-column:2}.hb h1{max-width:80%}
  .grid{grid-template-columns:1fr 1fr}.top .hide-m{display:none}}
+@media(max-width:860px){.pro{grid-template-columns:1fr 1fr;grid-template-rows:auto}.pro figure{aspect-ratio:1}.pro .p1{grid-column:1/-1;grid-row:auto;aspect-ratio:4/3}.pro figure[style]{grid-column:1/-1!important;aspect-ratio:16/9}.hb .hdr{opacity:.35}}
 @media(max-width:520px){.cats{grid-template-columns:1fr 1fr}.cats button{gap:14px;padding:12px}}
 </style>
 </head>
@@ -108,7 +111,7 @@ footer{background:var(--k);color:#9A9A95;padding:30px 0;margin-top:40px;font-siz
 <div class="hero">
  <div class="hb"><div><span class="mono" style="background:var(--k);color:var(--y);padding:4px 8px;border-radius:4px">B2B · B2C · 1С</span><h1 style="margin-top:18px">Инструмент в наличии — видно до штуки</h1></div>
  <div style="display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1"><a class="btn k" href="#cat">Каталог</a><a class="btn g" href="#quick">Заказ по артикулам</a></div>
- <svg viewBox="0 0 300 300"><rect x="40" y="80" width="170" height="80" rx="16" fill="#121212"/><rect x="200" y="100" width="70" height="40" rx="6" fill="#3A3A3A"/><rect x="262" y="112" width="34" height="16" fill="#9A9A95"/><path d="M90 160 L70 270 H140 L130 160Z" fill="#121212"/><rect x="66" y="250" width="80" height="40" rx="8" fill="#FFD60A" stroke="#121212" stroke-width="6"/><rect x="60" y="96" width="90" height="10" rx="5" fill="#FFD60A"/></svg></div>
+ <img class="hdr" src="img/p0.webp" alt="Аккумуляторная дрель"></div>
  <div class="sync"><div class="st"><span class="dot"></span>Обмен с 1С:Предприятие · онлайн</div><div class="log" id="log"></div>
  <div class="kp"><div><b id="k1">1 284</b><span>позиций</span></div><div><b id="k2">3</b><span>склада</span></div><div><b id="k3">0</b><span>обновлений</span></div></div></div>
 </div>
@@ -119,6 +122,12 @@ footer{background:var(--k);color:#9A9A95;padding:30px 0;margin-top:40px;font-siz
 <span class="vw"><button class="on" data-v="t" aria-label="Таблица">☰</button> <button data-v="g" aria-label="Плитка">▦</button></span></div></div>
 <div class="tbl" id="tbl"></div><div class="grid hide" id="grd"></div></section>
 
+<section><div class="pro">
+ <figure class="p1"><img src="img/p5.webp" alt="Работа болгаркой" loading="lazy"><div><h2>Инструмент, который <b>не простаивает</b></h2><p>Сервис и подменный инструмент на время ремонта — для B2B-клиентов бесплатно.</p></div></figure>
+ <figure><img src="img/p2.webp" alt="Шуруповёрт в работе" loading="lazy"><figcaption>Тест-драйв в шоуруме</figcaption></figure>
+ <figure><img src="img/p23.webp" alt="Набор головок" loading="lazy"><figcaption>Наборы от 2 900 RSD</figcaption></figure>
+ <figure style="grid-column:2/4"><img src="img/p18.webp" alt="Инструмент в кейсе" loading="lazy" style="object-position:50% 40%"><figcaption>Комплектация бригад под ключ</figcaption></figure>
+</div></section>
 <section id="quick"><div class="quick">
 <div class="qbox"><h2 style="font-size:26px">Быстрый заказ по артикулам</h2><p style="color:var(--mut);margin-top:6px">Вставьте список из Excel или 1С: «артикул количество» — по строке на позицию.</p>
 <textarea id="qt" rows="5">DRL-18 2
@@ -158,7 +167,8 @@ const price=p=>mode==='b'?Math.round(p.p*.82/10)*10:p.p;
 const fmt=n=>n.toLocaleString('ru-RU')+' RSD';
 const tot=p=>p.st.reduce((a,b)=>a+b,0);
 const sc=n=>n===0?'no':n<5?'lo':'ok';
-$('cats').innerHTML=CAT.map(([k,t],i)=>`<button data-c="${k}" class="${i?'':'on'}">${t}<small>${k==='all'?P.length:P.filter(p=>p.c===k).length} позиций</small></button>`).join('');
+const CIM={all:'p18',drill:'p4',grind:'p5',saw:'p7',meas:'p20',cons:'p8'};
+$('cats').innerHTML=CAT.map(([k,t],i)=>`<button data-c="${k}" class="${i?'':'on'}"><i style="background-image:url(img/${CIM[k]}.webp)"></i><span>${t}</span><small>${k==='all'?P.length:P.filter(p=>p.c===k).length} позиций</small></button>`).join('');
 function list(){let L=P.filter(p=>(cat==='all'||p.c===cat)&&(!fin||tot(p)>0)&&(!fbg||p.st[0]>0));L.sort((a,b)=>so==='lo'?a.p-b.p:so==='hi'?b.p-a.p:so==='st'?tot(b)-tot(a):b.pop-a.pop);return L}
 function stk(p){return `<div class="stk" id="s${p.i}">${p.st.map((n,j)=>`<div><span>${WH[j]}</span><i class="${sc(n)}">${n?n+' шт':'нет'}</i></div>`).join('')}</div>`}
 function pr(p){return `<div class="pr"><b>${fmt(price(p))}</b>${mode==='b'?`<s>${fmt(p.p)}</s> <span class="opt">−18% опт</span>`:`<span style="font-size:12px;color:var(--mut)">с НДС</span>`}</div>`}
