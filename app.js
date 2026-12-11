@@ -124,24 +124,14 @@ $('#qoR').addEventListener('click',e=>{if(e.target.id!=='qoA')return;qoRes.forEa
 
 /* ── разбор шуруповёрта ── */
 const PARTS=[
- {id:'sh',n:'Корпус',m:'PA6-GF30 · запчасть HSG-18',d:'Стеклонаполненный полиамид и прорезиненная рукоять. Переживает падение с лесов.',dx:0,dy:-200,st:14,pt:[690,-30],lb:[800,-64]},
- {id:'mo',n:'Бесщёточный мотор',m:'BL-18 · 60 Нм',d:'Нет щёток — нечему стираться. На 30% дольше работает от одного аккумулятора.',dx:-160,dy:0,st:6,pt:[260,175],lb:[300,96]},
- {id:'gb',n:'Редуктор',m:'2 скорости · металл',d:'Планетарный редуктор с металлическими шестернями: 0–500 и 0–1900 об/мин.',dx:-40,dy:0,st:9,pt:[500,262],lb:[420,338]},
- {id:'cl',n:'Муфта',m:'21 положение',d:'Не даст сорвать шлиц и провернуть саморез в гипсокартоне.',dx:60,dy:0,st:22,pt:[770,170],lb:[720,104]},
- {id:'ch',n:'Патрон',m:'13 мм · металл',d:'Быстрозажимной, с фиксацией. Держит сверло без ключа.',dx:130,dy:0,st:11,pt:[920,248],lb:[880,334]},
- {id:'bt',n:'Бита',m:'PH2 · S2',d:'Сталь S2, закалка по всей длине. В наборе BIT-SET — 32 штуки.',dx:200,dy:0,st:310,pt:[1130,212],lb:[1010,150]},
- {id:'ba',n:'Аккумулятор',m:'18V · 4,0 Ач · BAT-18',d:'Подходит ко всем 18V-инструментам линейки. Зарядка за 45 минут.',dx:0,dy:120,st:37,pt:[600,620],lb:[660,646]}];
-$('#xrs').innerHTML=`<svg viewBox="80 -110 1140 800" aria-label="Шуруповёрт DRL-18 в разобранном виде">
- <defs><pattern id="cu" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#B8733A"/><rect width="4" height="8" fill="#D08A48"/></pattern></defs>
- <g class="pt" id="p-ba"><rect x="380" y="470" width="220" height="92" rx="8" fill="#1B1E22" stroke="#3A3F46" stroke-width="2"/><rect x="380" y="486" width="220" height="12" fill="${Y}"/><text x="400" y="538" style="fill:#EDEDE8;font-size:20px">18V · 4,0 Ач</text>${[0,1,2,3].map(j=>`<rect x="${520+j*16}" y="524" width="10" height="16" fill="#3DDC84"/>`).join('')}</g>
- <g class="pt" id="p-mo"><rect x="360" y="178" width="120" height="84" rx="6" fill="url(#cu)"/><rect x="352" y="186" width="14" height="68" rx="4" fill="#8C939C"/><rect x="474" y="186" width="14" height="68" rx="4" fill="#8C939C"/><path d="M488 220H500" stroke="#C9CED6" stroke-width="8"/></g>
- <g class="pt" id="p-gb"><rect x="500" y="184" width="110" height="72" rx="6" fill="#5B626B"/>${[0,1,2,3,4].map(j=>`<path d="M${516+j*20} 184V256" stroke="#3F454D" stroke-width="5"/>`).join('')}<circle cx="555" cy="220" r="18" fill="none" stroke="#C9CED6" stroke-width="3" stroke-dasharray="5 4"/></g>
- <g class="pt" id="p-sh"><path class="sol" d="M360 150H690Q712 150 712 172V268Q712 290 690 290H560L548 470H420L432 290H360Q320 290 320 250V190Q320 150 360 150Z" fill="${Y}"/><path class="sol" d="M442 300H546L536 462H432Z" fill="#24282E"/><path class="sol" d="M548 306Q574 312 570 350L554 352Z" fill="#24282E"/>${[0,1,2,3].map(j=>`<path class="sol" d="M${336+j*10} 196V244" stroke="#0F1114" stroke-width="4" stroke-linecap="round"/>`).join('')}<path d="M360 150H690Q712 150 712 172V268Q712 290 690 290H560L548 470H420L432 290H360Q320 290 320 250V190Q320 150 360 150Z" fill="none" stroke="${Y}" stroke-width="2" stroke-dasharray="7 6"/></g>
- <g class="pt" id="p-cl"><rect x="712" y="170" width="44" height="100" rx="8" fill="#2A2E34" stroke="#3A3F46" stroke-width="2"/>${[0,1,2,3,4,5,6].map(j=>`<path d="M716 ${182+j*13}H${j%3?726:734}" stroke="${Y}" stroke-width="2.5"/>`).join('')}</g>
- <g class="pt" id="p-ch"><path d="M756 186L840 196L866 206V234L840 244L756 254Z" fill="#16181B" stroke="#3A3F46" stroke-width="2"/>${[0,1,2,3,4,5].map(j=>`<path d="M${770+j*12} ${190+j*1.2}V${250-j*1.2}" stroke="#3A3F46" stroke-width="3"/>`).join('')}</g>
- <g class="pt" id="p-bt"><path d="M866 212H970L986 220L970 228H866Z" fill="#C9CED6"/><path d="M900 212V228M930 212V228" stroke="#8C939C" stroke-width="2"/></g>
- <g id="lbs">${PARTS.map((p,i)=>{const [x,y]=p.pt,[lx,ly]=p.lb,r=lx>=x;return `<g class="lb" id="l-${p.id}" opacity="0"><path d="M${x} ${y}L${lx} ${ly}H${lx+(r?170:-170)}" fill="none" stroke="${Y}" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="5" fill="${Y}"/><text x="${lx+(r?6:-6)}" y="${ly-10}" text-anchor="${r?'start':'end'}">0${i+1} ${p.n}</text><text class="s" x="${lx+(r?6:-6)}" y="${ly+26}" text-anchor="${r?'start':'end'}">${p.st} шт · склад</text></g>`}).join('')}</g>
-</svg>`;
+ {id:'sh',n:'Корпус',m:'PA6-GF30 · запчасть HSG-18',d:'Стеклонаполненный полиамид и прорезиненная рукоять. Переживает падение с лесов.',st:14},
+ {id:'ch',n:'Патрон',m:'13 мм · CHK-13',d:'Быстрозажимной, с фиксацией. Держит сверло без ключа — до 1 900 об/мин.',st:11},
+ {id:'cl',n:'Муфта',m:'16 положений + сверление',d:'Не даст сорвать шлиц и провернуть саморез в гипсокартоне.',st:22},
+ {id:'bt',n:'Бита',m:'PH2 · сталь S2',d:'Закалка по всей длине. В наборе BIT-SET — 32 штуки.',st:310},
+ {id:'sw',n:'Две скорости',m:'0–500 / 0–1 900 об/мин',d:'Первая — закручивать, вторая — сверлить. Металлический планетарный редуктор внутри.',st:9},
+ {id:'tr',n:'Курок и реверс',m:'Плавный пуск · SW-18',d:'Чем сильнее жмёте — тем быстрее. Реверс выкрутит саморез обратно.',st:17},
+ {id:'ba',n:'Аккумулятор',m:'18V · 4,0 Ач · BAT-18',d:'Подходит ко всем 18V-инструментам линейки. Зарядка за 45 минут.',st:37}];
+window.XRLB=i=>{const p=PARTS[i];return p?`<b>0${i+1} ${p.n}</b><span>${p.st} шт · склад</span>`:''};
 $('#xrn').innerHTML=PARTS.map(()=>'<i></i>').join('');
 let xi=-2;
 function xrSet(i){if(i===xi)return;xi=i;const c=$('#xrc');
@@ -150,7 +140,6 @@ function xrSet(i){if(i===xi)return;xi=i;const c=$('#xrc');
   else{const p=PARTS[i];c.innerHTML=`<span class="mono">${p.m}</span><b>${p.n}</b><p>${p.d}</p><div class="st">● Запчасть в наличии: ${p.st} шт</div>`}
   $('#xrk').textContent=String(Math.min(PARTS.length,Math.max(1,i+1))).padStart(2,'0');
   $$('#xrn i').forEach((el,k)=>el.classList.toggle('on',k<=i));
-  PARTS.forEach((p,k)=>$('#p-'+p.id).classList.toggle('hl',k===i));
   if(!reduce)gsap.fromTo(c.children,{y:16,opacity:0},{y:0,opacity:1,duration:.5,stagger:.05,ease:'expo.out',overwrite:true})}
 xrSet(-1);
 
@@ -193,7 +182,7 @@ for(let k=0;k<12;k++)tick(1);render(false);
 
 /* ── движение ── */
 const pl=$('.pl');
-if(reduce){pl.classList.add('off');heroWh(true);PARTS.forEach(p=>{gsap.set('#p-'+p.id,{x:p.dx,y:p.dy})});$$('#p-sh .sol').forEach(s=>s.style.opacity=.1);$$('.lb').forEach(l=>l.setAttribute('opacity',1));xrSet(PARTS.length);return}
+if(reduce){pl.classList.add('off');heroWh(true);window.X3p=1;window.X3&&X3.set(1);xrSet(PARTS.length);return}
 setInterval(tick,2600);
 
 Kit.stop();
@@ -218,14 +207,9 @@ Kit.ready(()=>{
   gsap.to('#hImg',{yPercent:12,ease:'none',scrollTrigger:{trigger:'.h-ph',start:'top bottom',end:'bottom top',scrub:true}});
 
   /* разбор */
-  const tl=gsap.timeline({scrollTrigger:{trigger:'#xr',pin:true,start:'top top',end:()=>'+='+innerHeight*4.2,scrub:.7,invalidateOnRefresh:true,
-    onUpdate:()=>{const t=tl.time();let i=-1;PARTS.forEach((p,k)=>{if(t>=tl.labels['l'+k]-.05)i=k});if(t>=tl.labels.end-.05)i=PARTS.length;xrSet(i)}}});
-  tl.to({},{duration:.5}).addLabel('ex');
-  PARTS.forEach((p,k)=>tl.to('#p-'+p.id,{x:p.dx,y:p.dy,duration:1.3,ease:'power3.inOut'},'ex+='+k*.06));
-  tl.to('#p-sh .sol',{opacity:.08,duration:.8},'ex+=.3');
-  PARTS.forEach((p,k)=>{tl.addLabel('l'+k,'+=.15');const l=$('#l-'+p.id),ln=l.querySelector('path'),L2=ln.getTotalLength();gsap.set(ln,{strokeDasharray:L2,strokeDashoffset:L2});
-    tl.to(l,{attr:{opacity:1},duration:.15},'l'+k).to(ln,{strokeDashoffset:0,duration:.5,ease:'power2.out'},'l'+k).to({},{duration:.4})});
-  tl.addLabel('end','+=.1').to({},{duration:.8});
+  const NS=PARTS.length+2;
+  ScrollTrigger.create({trigger:'#xr',pin:true,start:'top top',end:()=>'+='+innerHeight*5,scrub:true,
+    onUpdate:sc=>{const p=sc.progress;window.X3p=p;window.X3&&X3.set(p);xrSet(Math.min(PARTS.length,Math.round(p*(NS-1))-1))}});
 
   gsap.fromTo('.ft-big',{fontVariationSettings:"'wdth' 151"},{fontVariationSettings:"'wdth' 38",ease:'none',scrollTrigger:{trigger:'.ft-big',start:'top bottom',end:'bottom 85%',scrub:.5}});
   gsap.from('.sy-d,.log',{y:60,opacity:0,duration:1.1,stagger:.1,ease:'expo.out',scrollTrigger:{trigger:'.sy-g',start:'top 85%'}});
