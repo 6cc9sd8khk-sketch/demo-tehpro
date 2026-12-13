@@ -2,10 +2,28 @@
 
 p0.webp  Craftsman Drill (stocksnap, cc0) https://stocksnap.io/photo/craftsman-drill-L8IBQZYEAL
 p4.webp  Woodwork Jigsaw — Thijs van der Weide (stocksnap, cc0) https://stocksnap.io/photo/woodwork-jigsaw-QDKFVAIYGO
-p5.webp  Dark Light (stocksnap, cc0) https://stocksnap.io/photo/dark-light-FAHVD1I4K9
+p5.webp  People Helmet (stocksnap, cc0) https://stocksnap.io/photo/people-helmet-WYKHWRBI68
 p7.webp  Craftsman Drill — Thijs van der Weide (stocksnap, cc0) https://stocksnap.io/photo/craftsman-drill-L8IBQZYEAL
 p8.webp  Macro Drill — Travis Soule (stocksnap, cc0) https://stocksnap.io/photo/macro-drill-Z39ZXFULBC
 p20.webp  Tools Workshop — Barn Images (stocksnap, cc0) https://stocksnap.io/photo/tools-workshop-KD30XPQR0A
 p23.webp  Wrench Sockets — Jaroslaw%20Puszczy%u0144ski (stocksnap, cc0) https://stocksnap.io/photo/wrench-sockets-M07SV6AMBD
 p2.webp  Two people on ladders doing carpentry/building. — Mandt contract (wordpress, cc0) https://wordpress.org/photos/photo/5136332c7e/
 p18.webp  Beetle Buggy — Ryan McGuire (stocksnap, cc0) https://stocksnap.io/photo/beetle-buggy-A0737DFF83
+
+Фото товаров (img/tools) — Wikimedia Commons, лицензии указаны у каждого файла:
+drl-18.webp  DeWalt 20 Volt Max Cordless Drill.jpg — TaurusEmerald — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:DeWalt_20_Volt_Max_Cordless_Drill.jpg
+drl-12.webp  MacAllister cordless screwdriver 02.jpg — LoMit — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:MacAllister_cordless_screwdriver_02.jpg
+hmr-26.webp  Kress 360BPS BiPower Bohrhammer 2012.jpg — KRESS-elektrik GmbH & Co. KG — CC BY-SA 3.0 de — https://commons.wikimedia.org/wiki/File:Kress_360BPS_BiPower_Bohrhammer_2012.jpg
+imp-18.webp  Bosch 12V Max Lithium Ion Impact Driver (5073183037).jpg — Charles & Hudson — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Bosch_12V_Max_Lithium_Ion_Impact_Driver_(5073183037).jpg
+dsc-125.webp  Metabo 1700-Watt-Winkelschleifer WEA 17-125 Quick.jpg — <a href="//commons.wikimedia.org/w/index.php?title=User:Team_Metabo_OS&action=ed — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Metabo_1700-Watt-Winkelschleifer_WEA_17-125_Quick.jpg
+dsc-230.webp  Metabo 36V Akku-Winkelschleifer mit 230mm-Scheibe.jpg — <a href="//commons.wikimedia.org/w/index.php?title=User:Team_Metabo_OS&action=ed — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Metabo_36V_Akku-Winkelschleifer_mit_230mm-Scheibe.jpg
+orb-150.webp  Exzenterschleifer.jpg — MyName (GoRapid) — CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Exzenterschleifer.jpg
+crc-190.webp  Circular saw - Ozito 2.jpg — HutheMeow — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Circular_saw_-_Ozito_2.jpg
+jig-80.webp  Makita DJV181.jpg — <a href="//commons.wikimedia.org/w/index.php?title=User:Widar23&action=edit&redl — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Makita_DJV181.jpg
+mtr-254.webp  Mitre saw white.jpg — Ewen Roberts modified by < — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Mitre_saw_white.jpg
+lsr-30.webp  Rotationslaser stationär mit Powerpack.jpg — Leo Miregalitheo — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Rotationslaser_station%C3%A4r_mit_Powerpack.jpg
+dst-60.webp  2023 Dalmierz laserowy Bosh GLM 30.jpg — Jacek Halicki — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:2023_Dalmierz_laserowy_Bosh_GLM_30.jpg
+bit-set.webp  2023 Wkrętak z bitami.jpg — Jacek Halicki — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:2023_Wkr%C4%99tak_z_bitami.jpg
+dsk-125.webp  Winkelschleifer Trennscheibe Metall.jpg — Ralf Pfeifer — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Winkelschleifer_Trennscheibe_Metall.jpg
+drb-sds.webp  SDS+ drill bits.JPG — Dmitry G — Public domain — https://commons.wikimedia.org/wiki/File:SDS%2B_drill_bits.JPG
+snd-150.webp  1960s Norton Adalox sanding discs no 1002 127 mm for the Swedish market.jpg — R. Henrik Nilsson — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:1960s_Norton_Adalox_sanding_discs_no_1002_127_mm_for_the_Swedish_market.jpg

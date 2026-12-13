@@ -20,22 +20,9 @@ const S={m:'r',cat:'all',inS:false,wh:-1,so:'pop',vw:'g',cart:new Map(),wd:0,ste
 const price=p=>Math.round(p.p*MODE[S.m][0]/10)*10;
 const tot=p=>p.st.reduce((a,b)=>a+b,0);
 
-/* ── иллюстрации товаров (чертёжный стиль) ── */
-const Y='#FFD20A',L='#EDEDE8';
-function ill(p){const a=`fill="none" stroke="${L}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"`,ay=`fill="none" stroke="${Y}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"`;let g='';
-  const k=p.sku;
-  if(p.c==='drill'){const lg=k==='HMR-26'?30:0;g=`<path ${a} d="M${40-lg} 44H122Q132 44 132 54V70Q132 80 122 80H92L88 112H62L66 80H${50-lg}Q${40-lg} 80 ${40-lg} 70Z"/><path ${ay} d="M132 52H150L158 56V68L150 72H132"/><path ${a} d="M158 62H${k==='IMP-18'?172:190}"/><rect ${ay} x="52" y="112" width="48" height="20" rx="3"/><path ${a} d="M${48-lg} 52V72M${54-lg} 52V72"/><path ${ay} d="M90 84q8 4 6 14"/>`}
-  else if(p.c==='grind'){g=k==='ORB-150'?`<ellipse ${ay} cx="100" cy="106" rx="62" ry="12"/><path ${a} d="M58 100V80Q58 52 100 52Q142 52 142 80V100"/><path ${a} d="M80 52V40H120V52"/><path ${a} d="M76 76H124"/>`
-    :`<rect ${a} x="30" y="54" width="96" height="30" rx="14"/><path ${a} d="M40 62V76M46 62V76M52 62V76"/><path ${a} d="M126 60H140V78H126"/><ellipse ${ay} cx="152" cy="${k==='DSC-230'?96:90}" rx="${k==='DSC-230'?40:30}" ry="7"/><path ${a} d="M140 78V90M128 82Q150 72 176 84"/><path ${a} d="M82 54V40H100"/>`}
-  else if(p.c==='saw'){g=k==='JIG-80'?`<path ${a} d="M50 48H140Q150 48 150 60V76H50Z"/><path ${a} d="M70 48Q74 30 96 30H128Q138 30 138 40V48"/><path ${ay} d="M46 86H154"/><path ${ay} d="M110 86V118l4 -4l-4 -4l4 -4l-4 -4l4 -4"/>`
-    :k==='MTR-254'?`<path ${ay} d="M40 118H160"/><circle ${a} cx="100" cy="74" r="38"/><circle ${ay} cx="100" cy="74" r="6"/><path ${a} d="M100 118V108M60 70Q60 28 110 30H150"/><path ${a} d="M150 24V40"/>`
-    :`<circle ${ay} cx="100" cy="78" r="38" stroke-dasharray="5 3"/><path ${a} d="M48 96H152V108H48Z"/><path ${a} d="M62 96V60Q62 40 100 40Q138 40 138 60V96"/><path ${a} d="M96 40Q100 20 124 22H140"/><circle ${a} cx="100" cy="78" r="5"/>`}
-  else if(p.c==='meas'){g=k==='LSR-30'?`<rect ${a} x="70" y="50" width="60" height="62" rx="8"/><circle ${a} cx="100" cy="81" r="12"/><path ${ay} d="M100 81H186M100 81H14M100 69V10"/><path ${a} d="M80 112L70 132M120 112L130 132M100 112V134"/>`
-    :`<rect ${a} x="62" y="30" width="56" height="96" rx="10"/><rect ${a} x="72" y="42" width="36" height="24" rx="3"/><path ${a} d="M78 80h24M78 90h24M78 100h24"/><path ${ay} d="M118 50H190" stroke-dasharray="6 5"/><circle ${ay} cx="118" cy="50" r="3"/>`}
-  else{g=k==='DSK-125'||k==='SND-150'?`<circle ${ay} cx="86" cy="78" r="44"/><circle ${a} cx="86" cy="78" r="10"/><circle ${a} cx="118" cy="78" r="44" opacity=".45"/><path ${a} d="M50 78H62"/>`
-    :k==='DRB-SDS'?[0,1,2,3,4].map(j=>`<path ${j%2?a:ay} d="M${48+j*24} ${30+j*4}V120M${44+j*24} ${50+j*4}l8 6l-8 6l8 6l-8 6l8 6"/>`).join('')
-    :[0,1,2,3,4,5,6,7].map(j=>`<path ${j%2?a:ay} d="M${36+j*17} 36V108l4 10l4 -10V36Z"/>`).join('')}
-  return `<svg viewBox="0 0 200 150" aria-hidden="true">${g}</svg>`}
+const Y='#FFD20A';
+/* ── фото товаров ── */
+const ill=p=>`<img src="img/tools/${p.sku.toLowerCase()}.webp" alt="${p.n}" loading="lazy" decoding="async">`;
 
 /* ── режим цен ── */
 const mode=$('#mode'),mpill=$('.pill',mode);
