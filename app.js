@@ -2,12 +2,12 @@
 (()=>{
 const {$,$$,reduce,fine}=Kit;Kit.hold=!reduce;
 const nf=n=>Math.round(n).toLocaleString('ru-RU');
-const rsd=n=>nf(n)+'\u00a0RSD';
+const rsd=n=>nf(n)+'\u00a0₽';
 const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('op');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('op'),2200)};
 const hm=()=>new Date().toTimeString().slice(0,8);
 
 /* ── данные ── */
-const WH=['Белград','Нови-Сад','Ниш'];
+const WH=['Москва','Санкт-Петербург','Казань'];
 const CAT=[['all','Все'],['drill','Дрели и шуруповёрты'],['grind','Шлифмашины'],['saw','Пилы'],['meas','Измерения'],['cons','Расходники']];
 const P=[['DRL-18','Шуруповёрт аккум. 18V, 2 АКБ','drill',18900,'PRO',96],['DRL-12','Дрель-шуруповёрт 12V компакт','drill',9900,'HOME',88],['HMR-26','Перфоратор SDS-plus 800 Вт','drill',16400,'PRO',84],['IMP-18','Гайковёрт ударный 18V','drill',21500,'PRO',61],
 ['DSC-125','УШМ 125 мм, 1100 Вт','grind',8900,'PRO',99],['DSC-230','УШМ 230 мм, 2200 Вт','grind',14900,'PRO',57],['ORB-150','Эксцентриковая шлифмашина','grind',11200,'HOME',49],
@@ -90,7 +90,7 @@ $('#cartB').addEventListener('click',openDr);ov.addEventListener('click',closeDr
 const keep=()=>['fN','fP','fI'].forEach(k=>{const el=$('#'+k);if(el)S[k]=el.value});
 function drawer(){if(!dr)return;const n=cnt();let sum=0,sum0=0;S.cart.forEach((k,i)=>{sum+=price(P[i])*k;sum0+=P[i].p*k});
   let h=`<div class="dr-h"><h3>${S.step==='ok'?'Готово':'Корзина'}</h3><button type="button" data-x aria-label="Закрыть">✕</button></div>`;
-  if(S.step==='ok'){dr.innerHTML=h+`<div class="dr-ok"><p class="ey">Заказ принят</p><h3>${S.ok}</h3><div class="doc">${S.okDoc}</div><p style="color:var(--mut)">Менеджер подтвердит в течение 15 минут. Статус заказа придёт в Viber.</p><button class="btn" type="button" data-x>Продолжить покупки</button></div>`;return}
+  if(S.step==='ok'){dr.innerHTML=h+`<div class="dr-ok"><p class="ey">Заказ принят</p><h3>${S.ok}</h3><div class="doc">${S.okDoc}</div><p style="color:var(--mut)">Менеджер подтвердит в течение 15 минут. Статус заказа придёт в Telegram.</p><button class="btn" type="button" data-x>Продолжить покупки</button></div>`;return}
   h+=`<div class="dr-m"><span>Цены: <b>${MODE[S.m][2]}</b></span><span>${n} шт</span></div>`;
   if(!n){dr.innerHTML=h+`<div class="dr-e"><p style="font:800 34px 'Roboto Flex';text-transform:uppercase;color:var(--tx);font-variation-settings:'wdth' 55">Пусто</p><p style="margin:8px 0 22px">Добавьте инструмент из каталога или вставьте список артикулов.</p><button class="btn sm" type="button" data-go>Заказ по артикулам</button></div>`;return}
   h+=`<div class="dr-l">${[...S.cart].map(([i,k])=>{const p=P[i],have=p.st[S.wd];return `<div class="ci"><div class="ill">${ill(p)}</div><div><span class="sk">${p.sku}</span><b>${p.n}</b>${have>=k?`<small>${WH[S.wd]}: ${have} шт · готово к выдаче</small>`:`<small class="w">${WH[S.wd]}: ${have} шт · остальное привезём за 1 день</small>`}<div class="qty"><button type="button" data-q="${i}" data-d="-1" aria-label="Меньше">−</button><span>${k}</span><button type="button" data-q="${i}" data-d="1" aria-label="Больше">+</button></div></div><b>${rsd(price(p)*k)}</b></div>`}).join('')}</div>`;
@@ -148,7 +148,7 @@ $('#syd').innerHTML=`<svg viewBox="0 0 600 440" preserveAspectRatio="xMidYMid me
  <path id="e0" d="M150 282C150 230 200 168 300 168" fill="none" stroke="#2B3036" stroke-width="2" stroke-dasharray="4 6"/>
  <path id="e1" d="M300 168C400 168 450 230 450 282" fill="none" stroke="#2B3036" stroke-width="2" stroke-dasharray="4 6"/>
  <path id="e2" d="M262 340H338" fill="none" stroke="#2B3036" stroke-width="2" stroke-dasharray="4 6"/>
- ${[['1С',150,330,'остатки · цены · документы'],['Сайт',300,120,'каталог · корзина · кабинет'],['CRM',450,330,'клиенты · статусы · Viber']].map(([n,x,y,s],k)=>`<g transform="translate(${x} ${y})"><rect x="-112" y="-48" width="224" height="96" fill="#171A1E" stroke="${k===1?Y:'#2B3036'}" stroke-width="2"/><text class="nm" text-anchor="middle" y="4">${n}</text><text text-anchor="middle" y="30">${s}</text></g>`).join('')}
+ ${[['1С',150,330,'остатки · цены · документы'],['Сайт',300,120,'каталог · корзина · кабинет'],['CRM',450,330,'клиенты · статусы · Telegram']].map(([n,x,y,s],k)=>`<g transform="translate(${x} ${y})"><rect x="-112" y="-48" width="224" height="96" fill="#171A1E" stroke="${k===1?Y:'#2B3036'}" stroke-width="2"/><text class="nm" text-anchor="middle" y="4">${n}</text><text text-anchor="middle" y="30">${s}</text></g>`).join('')}
  <g id="pk"></g></svg>`;
 const EP=[0,1,2].map(k=>$('#e'+k));
 const PK=[];
@@ -166,9 +166,9 @@ function tick(init){const r=Math.random();
   if(r<.6){const p=P[Math.floor(Math.random()*P.length)],w=Math.floor(Math.random()*3),was=p.st[w];
     const d=was===0||Math.random()<.18?8+Math.floor(Math.random()*14):-(1+Math.floor(Math.random()*Math.min(3,was)));p.st[w]=Math.max(0,was+d);
     logPush(`<b>1С → сайт</b> остатки ${p.sku} · ${WH[w]} ${was} → <em>${p.st[w]}</em>${d>0?' (поступление)':''}`,0);if(!init){liveStock(p,w);heroWh()}syncT=0}
-  else if(r<.8){const o=ORD[oi++%ORD.length];logPush(`<b>CRM</b> статус ${o}: «${['Собран','Отгружен','Выдан'][oi%3]}» · Viber клиенту <em>✓</em>`,3)}
+  else if(r<.8){const o=ORD[oi++%ORD.length];logPush(`<b>CRM</b> статус ${o}: «${['Собран','Отгружен','Выдан'][oi%3]}» · Telegram клиенту <em>✓</em>`,3)}
   else if(r<.9)logPush(`<b>1С → сайт</b> цены: тип «${['Розница','Опт','B2B'][Math.floor(Math.random()*3)]}» · ${P.length} позиций <em>OK</em>`,0);
-  else logPush(`<b>сайт → CRM</b> новый клиент · ${['ООО «Градња»','ИП Јовановић','Монтаж-НС'][Math.floor(Math.random()*3)]} <em>✓</em>`,2)}
+  else logPush(`<b>сайт → CRM</b> новый клиент · ${['ООО «СтройМонтаж»','ИП Иванов','Монтаж-СПб'][Math.floor(Math.random()*3)]} <em>✓</em>`,2)}
 function liveStock(p,w){const el=$(`.it[data-i="${p.i}"] .stk [data-w="${w}"]`);if(!el)return;const v=p.st[w],b=el.querySelector('b');b.textContent=v?v+' шт':'нет';b.classList.toggle('z',!v);
   el.querySelector('i').style.setProperty('--v',Math.min(100,v/Math.max(40,...p.st)*100)+'%');el.classList.add('hot');setTimeout(()=>el.classList.remove('hot'),1400);
   const a=$(`.it[data-i="${p.i}"] .add`);if(a)a.disabled=!tot(p)}
@@ -186,7 +186,7 @@ if(reduce){pl.classList.add('off');heroWh(true);window.X3p=1;window.X3&&X3.set(1
 setInterval(tick,2600);
 
 Kit.stop();
-const PL=[['Подключение к 1С:Предприятие','OK'],['Склад Белград · Земун','2 418 шт'],['Склад Нови-Сад','1 106 шт'],['Склад Ниш','734 шт'],['Цены: розница / опт / B2B','OK']];
+const PL=[['Подключение к 1С:Предприятие','OK'],['Склад Москва · Котляково','2 418 шт'],['Склад Санкт-Петербург','1 106 шт'],['Склад Казань','734 шт'],['Цены: розница / опт / B2B','OK']];
 $('#pll').innerHTML=PL.map(([a,b])=>`<div><span>${a}</span><span>${b}</span></div>`).join('');
 const h1L=$$('.hero h1 .ln');
 gsap.set(h1L,{yPercent:110,fontVariationSettings:"'wdth' 151"});gsap.set('.h-ph',{clipPath:'inset(100% 0% 0% 0%)'});gsap.set(['.h-sd > *','.tag','.wh'],{opacity:0,y:30});
