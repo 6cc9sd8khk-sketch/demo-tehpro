@@ -78,7 +78,11 @@ new GLTFLoader().load('m/drill.gltf',g=>{
   const cb=new THREE.Box3(),gp=P.ch.mesh.geometry,v=new THREE.Vector3();for(const j of gp.index.array)cb.expandByPoint(v.fromBufferAttribute(gp.attributes.position,j));
   const c=cb.getCenter(new THREE.Vector3());
   for(const k of ['ch','cl']){P[k].mesh.position.set(0,-c.y,-c.z);P[k].pv.position.set(0,c.y,c.z)}
-  ready=true;host.classList.add('on3d');size();frame();
+  /* текстуры и шейдеры — заранее и по частям в простое, чтобы первый кадр не подвисал */
+  (async()=>{const idle=()=>new Promise(r=>(window.requestIdleCallback||setTimeout)(r,{timeout:300}));
+    for(const t of [mat.map,mat.normalMap,mat.roughnessMap,mat.metalnessMap,mat.aoMap])if(t){await idle();renderer.initTexture(t)}
+    await idle();try{await renderer.compileAsync(scene,cam)}catch(e){}
+    ready=true;host.classList.add('on3d');size();frame()})();
 },undefined,()=>host.classList.add('no3d'));
 
 /* мышь: лёгкий наклон и вращение перетаскиванием */
