@@ -9,7 +9,8 @@ let W=0,H=0,ok=true;
 let renderer;
 try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){ok=false}
 if(!ok||!renderer.getContext()){host.classList.add('no3d');throw new Error('no webgl')}
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const small=matchMedia('(max-width:900px)').matches;
+renderer.setPixelRatio(Math.min(devicePixelRatio,small?1.25:1.5));
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
 host.prepend(renderer.domElement);renderer.domElement.className='x3c';
@@ -52,7 +53,7 @@ function state(p){/* p 0..1 → интерполированное состоя�
 const ov=document.createElementNS('http://www.w3.org/2000/svg','svg');ov.setAttribute('class','x3o');host.appendChild(ov);
 ov.innerHTML='<path fill="none" stroke="#FFD20A" stroke-width="1.5"/><circle r="5" fill="#FFD20A"/><circle r="12" fill="none" stroke="#FFD20A" stroke-width="1.2" opacity=".5"/>';
 const [ln,dot,ring]=ov.children;const lb=document.createElement('div');lb.className='x3l';host.appendChild(lb);
-let lbI=-9;
+let lbI=-9,bw=0;
 
 function size(){const r=host.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);renderer.setSize(W,H,false);cam.aspect=W/H;
   cam.fov=W<H?42:30;cam.updateProjectionMatrix();ov.setAttribute('viewBox',`0 0 ${W} ${H}`)}
@@ -89,7 +90,7 @@ const PART={1:'ch',2:'cl',4:'sw',5:'tr',6:'ba'};
 let last=performance.now(),vis=true,raf=0;
 new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&ready&&!raf)frame()}).observe(host);
 function frame(){raf=0;if(!vis)return;raf=requestAnimationFrame(frame);
-  const now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;
+  const now=performance.now();if(small&&now-last<30)return;const dt=Math.min(.05,(now-last)/1000);last=now;
   const st=state(prog);
   smx+=(mx-smx)*.06;smy+=(my-smy)*.06;drag*=Math.pow(.04,dt);
   root.rotation.set(st.rx+smy*.25,st.ry+smx*.5+drag,0,'YXZ');
@@ -109,8 +110,8 @@ function frame(){raf=0;if(!vis)return;raf=requestAnimationFrame(frame);
   if(op>0){tmp.set(...A[i]);if(i===6&&P.ba)tmp.add(P.ba.pv.position);tmp.applyMatrix4(model.matrixWorld).project(cam);const x=(tmp.x+1)/2*W,y=(1-tmp.y)/2*H;
     const right=x<W*.62,lx=right?Math.min(W-20,x+Math.min(200,W*.22)):Math.max(20,x-Math.min(200,W*.22)),ly=Math.max(70,y-Math.min(120,H*.14));
     ln.setAttribute('d',`M${x} ${y}L${lx} ${ly}`);dot.setAttribute('cx',x);dot.setAttribute('cy',y);ring.setAttribute('cx',x);ring.setAttribute('cy',y);ring.setAttribute('r',10+6*Math.sin(now/300));
-    if(lbI!==i){lbI=i;lb.innerHTML=window.XRLB?window.XRLB(i):''}
-    const bw=lb.offsetWidth;let bx=right?lx+8:lx-8-bw;bx=Math.max(6,Math.min(W-bw-6,bx));lb.style.transform=`translate(${bx}px,${ly}px) translate(0,-50%)`;
+    if(lbI!==i){lbI=i;lb.innerHTML=window.XRLB?window.XRLB(i):'';bw=lb.offsetWidth}
+    let bx=right?lx+8:lx-8-bw;bx=Math.max(6,Math.min(W-bw-6,bx));lb.style.transform=`translate(${bx}px,${ly}px) translate(0,-50%)`;
     const L=ln.getTotalLength?ln.getTotalLength():0;ln.style.strokeDasharray=L;ln.style.strokeDashoffset=L*(1-Math.min(1,op*1.4))}
   ov.style.opacity=op;lb.style.opacity=op;
 }
