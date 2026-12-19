@@ -52,8 +52,8 @@ const TOOLS={
   ...[...Array(11)].map((_,i)=>['r',{x:22+i*19,y:50,width:11,height:56,rx:3},'m']),
   ['r',{x:96,y:6,width:48,height:20,rx:6},'k']]},
  'DSK-125':{w:200,h:170,s:[
-  ['c',{cx:80,cy:80,r:72},'s'],['c',{cx:80,cy:80,r:40},'y'],['c',{cx:80,cy:80,r:12},'#d9dcda'],
-  ['c',{cx:120,cy:94,r:72},'s'],['c',{cx:120,cy:94,r:40},'y'],['c',{cx:120,cy:94,r:12},'#d9dcda']]}
+  ['c',{cx:80,cy:80,r:72},'s'],['c',{cx:80,cy:80,r:40},'y'],['c',{cx:80,cy:80,r:12},'#1d2125'],
+  ['c',{cx:120,cy:94,r:72},'s'],['c',{cx:120,cy:94,r:40},'y'],['c',{cx:120,cy:94,r:12},'#1d2125']]}
 };
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -93,12 +93,12 @@ function drawBoard(){
   const L=LAY[isM()?'m':'d'],[W,H]=L.vb;lay=isM()?'m':'d';
   bsv.setAttribute('viewBox',`0 0 ${W} ${H}`);
   bsv.setAttribute('role','group');bsv.setAttribute('aria-label','Теневая доска склада: инструмент висит — значит, есть');
-  bsv.innerHTML=`<defs><pattern id="holes" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="3.6" fill="#a9aeac"/><circle cx="12" cy="11.2" r="3" fill="#8e9492"/></pattern>
+  bsv.innerHTML=`<defs><pattern id="holes" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="3.6" fill="#0b0d0f"/><circle cx="12" cy="12.6" r="3" fill="#050607"/></pattern>
     <filter id="ds" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="3" dy="9" stdDeviation="6" flood-color="#000" flood-opacity=".32"/></filter></defs>
     <rect width="${W}" height="${H}" fill="url(#holes)"/>`+
    L.t.map(([k,x,y,s])=>{const T=TOOLS[k],p=BY[k];
     const pegs=[.36,.64].map(f=>`<rect x="${(T.w*f-6).toFixed(0)}" y="-16" width="12" height="26" rx="5" fill="#8f979c"/>`).join('');
-    return `<g transform="translate(${x} ${y}) scale(${s})"><g class="sh" fill="#16181a" stroke="#16181a" stroke-width="12" stroke-linejoin="round">${shapes(k,1)}</g>${pegs}
+    return `<g transform="translate(${x} ${y}) scale(${s})"><g class="sh" fill="#e6e6df" stroke="#e6e6df" stroke-width="12" stroke-linejoin="round">${shapes(k,1)}</g>${pegs}
      <g class="tl-a" data-k="${k}" tabindex="0" role="link" aria-label=""><g class="tl" filter="url(#ds)">${shapes(k)}</g><rect width="${T.w}" height="${T.h}" fill="transparent"/></g></g>`}).join('');
   lbls.innerHTML=L.t.map(([k,,,,lx,ly])=>`<div class="lbl" data-k="${k}" style="left:${(lx/W*100).toFixed(2)}%;top:${(ly/H*100).toFixed(2)}%"></div>`).join('');
   L.t.forEach(([k])=>paintTool(k,false));
