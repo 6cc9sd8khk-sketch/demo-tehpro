@@ -279,3 +279,6 @@ img{display:block;max-width:100%}
 }
 @media (max-width:560px){.vw{display:none}}
 .w{padding-left:var(--pad);padding-right:var(--pad)}
+
+/* лёгкая доработка: читаемость первого экрана */
+.h-sd p{color:#CFCFC6;font-size:18px;line-height:1.55}
