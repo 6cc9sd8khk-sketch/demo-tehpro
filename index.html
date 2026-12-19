@@ -3,139 +3,128 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ТЕХПРО — инструмент в наличии до штуки. Москва, Петербург, Казань</title>
-<meta name="description" content="Электроинструмент и расходники с остатками трёх складов до штуки: данные из 1С каждые 5 минут. Розница, опт и B2B, самовывоз через 30 минут.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%225%22 fill=%22%23ffd20a%22/%3E%3Cpath d=%22M7 9h18v5h-6v11h-6V14H7z%22 fill=%22%2316181a%22/%3E%3C/svg%3E">
+<title>ТЕХПРО — инструмент в наличии, видно до штуки · Москва, Санкт-Петербург, Казань</title>
+<meta name="description" content="Электроинструмент и расходники для профи. Остатки трёх складов синхронизированы с 1С, оптовые цены для B2B, заказ по артикулам, самовывоз через 30 минут.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%23FFD20A%22/%3E%3Cpath d=%22M7 9h18v4h-7v12h-4V13H7z%22 fill=%22%230F1114%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&family=PT+Sans+Narrow:wght@700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=11">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="js/kit.css?v=3">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#main">К содержанию</a>
+<div class="pl" aria-hidden="true"><div class="pl-in"><b>ТЕХПРО</b><div class="pl-l" id="pll"></div><div class="pl-bar"><i></i></div></div></div>
+<div class="k-bar"></div><div class="k-grain"></div>
 
+<div class="top"><span><i></i>1С: синхронизировано <b id="syncA">только что</b></span><span>Москва · Петербург · Казань — самовывоз через 30 минут</span></div>
 <header class="hd" id="hd">
-  <a class="logo" href="#top" aria-label="ТЕХПРО, наверх">ТЕХПРО</a>
-  <p class="sync" id="sync" aria-live="off"><i></i><span id="syncT">1С: синхронизировано только что</span></p>
-  <nav class="nav" aria-label="Разделы"><a href="#cat">Каталог</a><a href="#qo">Заказ по артикулам</a><a href="#srv">Сервис</a><a href="#ct">Склады</a></nav>
-  <div class="mode" id="mode" role="radiogroup" aria-label="Цены">
-    <button type="button" role="radio" aria-checked="true" data-m="r">Розница</button>
-    <button type="button" role="radio" aria-checked="false" data-m="o">Опт</button>
-    <button type="button" role="radio" aria-checked="false" data-m="b">B2B</button>
-  </div>
-  <button class="cartb" id="cartb" type="button" aria-label="Корзина: 0 позиций">Корзина <b id="cn">0</b></button>
+ <a class="logo" href="#top" aria-label="ТЕХПРО"><span>ТЕХ</span><em>ПРО</em></a>
+ <div class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg><input id="q" placeholder="Артикул или название: DRL-18, болгарка…" autocomplete="off" aria-label="Поиск"><div class="sr" id="sr"></div></div>
+ <div class="mode" id="mode" role="group" aria-label="Тип цен"><span class="pill"></span><button type="button" data-m="r" class="on">Розница</button><button type="button" data-m="o">Опт</button><button type="button" data-m="b">B2B</button></div>
+ <button class="cart" id="cartB" type="button"><span>Корзина</span><b id="cartN">0</b></button>
 </header>
 
-<main id="main">
-<!-- Теневая доска -->
-<section class="hero" id="top" aria-labelledby="h1">
-  <div class="board-w">
-    <div class="board" id="board">
-      <svg id="bsv" aria-hidden="true"></svg>
-      <h1 id="h1" class="h1" aria-label="Висит — значит, есть."><span class="tape tape-y">Висит —</span><span class="tape tape-y">значит, есть.</span></h1>
-      <div class="lbls" id="lbls"></div>
-    </div>
-    <div class="wh" id="wh" role="tablist" aria-label="Склад"></div>
+<main id="top">
+<section class="hero">
+ <div class="h-g w">
+  <h1 aria-label="Инструмент в наличии — видно до штуки"><span class="ln">Инструмент</span><span class="ln">в наличии —</span><span class="ln y">видно до штуки</span></h1>
+  <div class="h-sd">
+   <p class="ey">B2B · B2C · Синхронизация с 1С</p>
+   <p>Остатки трёх складов обновляются каждые 5 минут. Видите «12 шт в Москве» — значит, 12 штук лежат на полке.</p>
+   <div class="h-b"><a class="btn" href="#cat" data-mag>Каталог</a><a class="btn o" href="#qo" data-mag>Заказ по артикулам</a></div>
   </div>
-  <div class="hero-b">
-    <p class="lead">Остатки трёх складов на&nbsp;сайте — до&nbsp;штуки, из&nbsp;1С каждые 5&nbsp;минут. Видите «12&nbsp;шт в&nbsp;Москве» — значит, 12 лежат на&nbsp;полке. Пустой контур — значит, на&nbsp;этом складе закончилось, привезём с&nbsp;другого за&nbsp;день.</p>
-    <div class="cta"><a class="btn" href="#cat">Каталог</a><a class="btn btn-l" href="#qo">Заказ по артикулам</a></div>
-    <p class="feed" id="feed"></p>
-  </div>
+ </div>
+ <div class="h-ph">
+  <img src="img/p8.webp" alt="Свёрла по металлу крупным планом" id="hImg">
+  <i class="cr a"></i><i class="cr b"></i><i class="cr c"></i><i class="cr d"></i>
+  <div class="tag l" style="left:52%;top:24%">Сверло HSS-G Ø10 · <b>BIT-D10</b><br>В наличии: <b id="tg1">148</b> шт</div>
+  <div class="tag" style="left:76%;top:58%">Сверло HSS-G Ø12 · <b>BIT-D12</b><br>В наличии: <b id="tg2">96</b> шт</div>
+  <div class="wh" id="wh"><div><small>Москва · Котляково</small><b>0</b></div><div><small>Санкт-Петербург</small><b>0</b></div><div><small>Казань</small><b>0</b></div></div>
+ </div>
 </section>
 
-<!-- Каталог -->
-<section class="cat" id="cat" aria-labelledby="catH">
-  <div class="wrap">
-    <div class="sh"><h2 id="catH">Каталог</h2><p>Цифры под карточкой — живые остатки по складам. Иногда они меняются прямо у&nbsp;вас на&nbsp;глазах: кто-то купил.</p></div>
-    <div class="cbar">
-      <div class="chips" id="chips" role="group" aria-label="Категория"></div>
-      <div class="cbar-r">
-        <label class="chk"><input type="checkbox" id="ins"> Только в&nbsp;наличии</label>
-        <label class="sel"><span class="vh">Склад</span><select id="whs"><option value="-1">Все склады</option><option value="0">Москва</option><option value="1">Петербург</option><option value="2">Казань</option></select></label>
-        <label class="sel"><span class="vh">Сортировка</span><select id="so"><option value="pop">Популярные</option><option value="lo">Дешевле</option><option value="hi">Дороже</option><option value="st">Больше остаток</option></select></label>
-      </div>
-    </div>
-    <div class="grid" id="grid" aria-live="polite"></div>
+<div class="mq" data-marquee data-speed="28"><div class="mq-t"><div>Остатки до штуки<i></i>Опт от 5 позиций<i></i>B2B — счёт на компанию<i></i>Подменный инструмент<i></i>Самовывоз за 30 минут<i></i></div><div aria-hidden="true">Остатки до штуки<i></i>Опт от 5 позиций<i></i>B2B — счёт на компанию<i></i>Подменный инструмент<i></i>Самовывоз за 30 минут<i></i></div></div></div>
+
+<section class="xr" id="xr">
+ <div class="xr-g"></div>
+ <div class="xr-in">
+  <div class="xr-l">
+   <p class="ey">Разбор · DRL-18</p>
+   <h2>Знаем каждую деталь</h2>
+   <div class="xr-c" id="xrc"><span class="mono">Шуруповёрт 18V</span><b>Сначала целиком</b><p>Листайте — разберём самый продаваемый шуруповёрт до винтика. Каждая деталь есть на складе как запчасть.</p></div>
+   <div class="xr-n" id="xrn"></div>
   </div>
+  <div class="xr-s" id="xrs"></div>
+ </div>
+ <div class="xr-k"><b id="xrk">01</b><span>деталь из 07</span></div>
 </section>
 
-<!-- Заказ по артикулам -->
-<section class="qo" id="qo" aria-labelledby="qoH">
-  <div class="wrap qo-g">
-    <div>
-      <h2 id="qoH">Заказ по&nbsp;артикулам</h2>
-      <p>Для снабженцев. Вставьте список из&nbsp;Excel или 1С — по&nbsp;строке на&nbsp;позицию: артикул и&nbsp;количество. Проверим остатки на&nbsp;нужном складе и&nbsp;посчитаем по&nbsp;вашим ценам.</p>
-      <form id="qoF" class="qo-f">
-        <label for="qoT" class="vh">Список артикулов</label>
-        <textarea id="qoT" rows="7" spellcheck="false">DRL-18 2
+<section class="cat w" id="cat">
+ <div class="sh"><div><p class="ey">Каталог · 1 284 позиции</p><h2 data-split>В наличии сейчас</h2></div><p data-up>Цифры под карточкой — живые остатки по складам. Иногда они меняются прямо у вас на глазах: кто-то купил.</p></div>
+ <div class="fl" id="fl">
+  <div class="cats" id="cats"></div>
+  <div class="fr">
+   <label class="tg"><input type="checkbox" id="inS"><i></i>В наличии</label>
+   <select id="whS" aria-label="Склад"><option value="-1">Все склады</option><option value="0">Москва</option><option value="1">Санкт-Петербург</option><option value="2">Казань</option></select>
+   <select id="so" aria-label="Сортировка"><option value="pop">Популярные</option><option value="lo">Дешевле</option><option value="hi">Дороже</option><option value="st">Больше остаток</option></select>
+   <div class="vw"><button type="button" data-v="g" class="on" aria-label="Плиткой">▦</button><button type="button" data-v="l" aria-label="Списком">☰</button></div>
+  </div>
+ </div>
+ <div class="grid" id="grid"></div>
+</section>
+
+<section class="qo w" id="qo">
+ <div class="qo-g">
+  <div><p class="ey">Для снабженцев</p><h2>Заказ по артикулам</h2><p>Вставьте список из Excel или 1С: «артикул количество» — по строке на позицию. Проверим остатки и сразу посчитаем по вашим ценам.</p>
+   <textarea id="qoT" spellcheck="false" aria-label="Список артикулов">DRL-18 2
 DSC-125 5
 BIT-SET 10
 DSK-125 20
 XXX-000 1</textarea>
-        <div class="qo-r">
-          <label class="sel"><span class="vh">Склад</span><select id="qoW"><option value="0">Москва</option><option value="1">Петербург</option><option value="2">Казань</option></select></label>
-          <button class="btn" type="submit">Проверить список</button>
-        </div>
-      </form>
-    </div>
-    <div class="qo-out" id="qoOut" aria-live="polite"><p class="qo-e">Нажмите «Проверить список» — здесь появится результат по&nbsp;каждой строке.</p></div>
-  </div>
+   <button class="btn" type="button" id="qoB">Проверить список</button></div>
+  <div><div class="qr" id="qoR"><p class="qr-e">← Нажмите «Проверить список»: здесь появится результат по каждой строке.</p></div></div>
+ </div>
 </section>
 
-<!-- Журнал обмена -->
-<section class="sy" id="sync-log" aria-labelledby="syH">
-  <div class="wrap sy-g">
-    <div>
-      <h2 id="syH">1С, сайт и CRM разговаривают без менеджера</h2>
-      <p>Справа — журнал обмена. Купили на&nbsp;сайте — в&nbsp;1С сразу появился «Заказ клиента» и&nbsp;резерв. Пришла поставка — через пять минут она на&nbsp;доске. Ручных действий на&nbsp;заказ — ноль.</p>
-    </div>
-    <ol class="log" id="log" aria-label="Журнал обмена"></ol>
+<section class="sy" id="sy">
+ <div class="w">
+  <div class="sh"><div><p class="ey">Как работает интеграция</p><h2 data-split>1С ⇄ сайт ⇄ CRM</h2></div><p data-up>Это не картинка: справа — живой журнал обмена. Остатки, цены и заказы ходят между системами без менеджера.</p></div>
+  <div class="sy-g">
+   <div class="sy-d" id="syd"></div>
+   <div class="log" id="log"><div class="log-h"><span>Журнал обмена</span><span class="y" id="logN">0 событий</span></div></div>
   </div>
+  <div class="sy-st"><div><b data-count="5">0</b><span>минут — период обновления остатков</span></div><div><b data-count="0">0</b><span>ручных действий на заказ: документ «Заказ клиента» создаётся сам</span></div><div><b data-count="3">0</b><span>склада в одном каталоге, резерв сразу при заказе</span></div></div>
+ </div>
 </section>
 
-<!-- Сервис -->
-<section class="srv" id="srv" aria-labelledby="srvH">
-  <div class="wrap">
-    <div class="sh"><h2 id="srvH">Инструмент не должен простаивать</h2><p>Пока ваш шуруповёрт в&nbsp;ремонте, его контур на&nbsp;стене бригады не&nbsp;пустует.</p></div>
-    <ol class="srv-l">
-      <li><span class="tape">48 ч</span><h3>Ремонт в&nbsp;сервисе</h3><p>Диагностика за&nbsp;день, ремонт — за&nbsp;двое. Запчасти на&nbsp;складе, не&nbsp;ждём из&nbsp;Китая.</p></li>
-      <li><span class="tape">Подмена</span><h3>Подменный инструмент</h3><p>На время ремонта выдаём такой же. Для B2B — бесплатно.</p></li>
-      <li><span class="tape">Тест</span><h3>Попробовать в&nbsp;шоуруме</h3><p>Москва, Котляково. Можно просверлить бетон, прежде чем покупать перфоратор.</p></li>
-      <li><span class="tape">Бригада</span><h3>Комплект под&nbsp;ключ</h3><p>Соберём инструмент на&nbsp;бригаду от&nbsp;5&nbsp;человек с&nbsp;одним счётом и&nbsp;одной доставкой.</p></li>
-    </ol>
-  </div>
+<section class="svc">
+ <img src="img/p5.webp" alt="Сварщик за работой, летят искры" loading="lazy" data-parallax=".08">
+ <div class="svc-in w">
+  <h2 data-split>Инструмент, который не простаивает</h2>
+  <ul data-stagger><li>Ремонт в сервисе <b>48 часов</b></li><li>Подменный инструмент на время ремонта <b>B2B — бесплатно</b></li><li>Тест-драйв в шоуруме <b>Москва, Котляково</b></li><li>Комплектация бригад под ключ <b>от 5 человек</b></li></ul>
+ </div>
 </section>
 </main>
 
-<footer class="ft" id="ct">
-  <div class="wrap">
-    <h2 class="ft-h">Работаем, пока вы работаете</h2>
-    <div class="ft-g">
-      <div><b>Склады</b><p>Москва, Каширское ш., 120<br>Санкт-Петербург, Софийская ул., 64<br>Казань, ул. Тэцевская, 9</p></div>
-      <div><b>Часы</b><p>Пн–Пт 7:00–20:00<br>Сб 8:00–16:00<br>Вс — заказы онлайн</p></div>
-      <div><b>Связь</b><p><a href="tel:+74950000000">+7 495 000-00-00</a><br>Telegram и WhatsApp<br>Менеджер B2B ответит за&nbsp;15&nbsp;минут</p></div>
-    </div>
-    <p class="ft-s">© 2026 ООО «ТЕХПРО». Демо-проект студии noise. Компания вымышленная. Фото товаров — Wikimedia Commons, CC&nbsp;BY/BY-SA, авторы в&nbsp;<a href="img/CREDITS.txt">списке</a>. Инструменты на&nbsp;доске нарисованы в&nbsp;коде.</p>
+<footer class="ft">
+ <div class="w">
+  <div class="ft-t">
+   <h3>Работаем, <span class="y">пока вы работаете</span></h3>
+   <div><h4>Склады</h4><p>Москва, Каширское ш., 120<br>Санкт-Петербург, Софийская ул., 64<br>Казань, ул. Тэцевская, 9</p></div>
+   <div><h4>Часы</h4><p>Пн–Пт 7:00–20:00<br>Сб 8:00–16:00<br>Вс — заказы онлайн</p></div>
+   <div><h4>Связь</h4><p><a href="tel:+74950000000">+7 495 000-00-00</a><br>Telegram · WhatsApp<br>Менеджер B2B — за 15 минут</p></div>
   </div>
+  <div class="ft-big" aria-hidden="true">ТЕХПРО</div>
+  <div class="ft-b"><span>© 2026 ООО «ТЕХПРО» · Москва</span><span>Демо-проект студии noise. Компания вымышленная. Фото товаров — <a href="img/CREDITS.txt" style="text-decoration:underline">Wikimedia Commons, CC BY/BY-SA</a>.</span></div>
+ </div>
 </footer>
 
-<div class="ov" id="ov" hidden></div>
-<aside class="dr" id="dr" role="dialog" aria-modal="true" aria-labelledby="drH" hidden>
-  <div class="dr-h"><h2 id="drH">Корзина</h2><button type="button" class="x" id="drX" aria-label="Закрыть">×</button></div>
-  <div class="dr-w"><label for="drW">Забрать на складе</label><select id="drW"><option value="0">Москва, Каширское ш.</option><option value="1">Петербург, Софийская ул.</option><option value="2">Казань, Тэцевская ул.</option></select></div>
-  <div class="dr-l" id="drL"></div>
-  <form class="dr-f" id="drF" novalidate>
-    <p class="dr-t">Итого <small id="drM"></small><b id="drT">0 ₽</b></p>
-    <div class="fld"><label for="fN">Имя</label><input id="fN" name="n" autocomplete="name" required></div>
-    <div class="fld"><label for="fP">Телефон</label><input id="fP" name="p" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7" required></div>
-    <div class="fld b2b"><label for="fC">Компания и ИНН</label><input id="fC" name="c" placeholder="ООО «Стройбаза», 7700000000"></div>
-    <p class="err" id="fE" role="alert"></p>
-    <button class="btn" type="submit">Зарезервировать</button>
-    <p class="dr-n">Оплата при получении или по&nbsp;счёту. Резерв держим 24&nbsp;часа.</p>
-  </form>
-  <div class="dr-ok" id="drOk" hidden tabindex="-1"><span class="tape">Резерв</span><h3 id="okH"></h3><p id="okT"></p><button type="button" class="btn btn-l" id="okX">Вернуться в каталог</button></div>
-</aside>
+<div class="ov" id="ov"></div>
+<aside class="dr" id="dr" aria-label="Корзина"></aside>
+<div class="toast" id="toast" role="status"></div>
 
-<script src="app.js?v=11"></script>
+<script src="js/gsap.min.js"></script><script src="js/ScrollTrigger.min.js"></script><script src="js/SplitText.min.js"></script><script src="js/lenis.min.js"></script><script src="js/kit.js?v=4"></script>
+<script src="app.js"></script>
+<script type="importmap">{"imports":{"three":"./js/three/three.module.min.js"}}</script>
+<script type="module" src="drill3d.js?v=3"></script>
 </body>
 </html>

@@ -1,5 +1,14 @@
-ТЕХПРО — демо-проект студии noise, компания вымышленная.
-Инструменты на теневой доске нарисованы в коде.
+Фото: CC0 / public domain (StockSnap, WordPress Photo Directory, Wikimedia Commons через Openverse). Атрибуция не требуется.
+
+p0.webp  Craftsman Drill (stocksnap, cc0) https://stocksnap.io/photo/craftsman-drill-L8IBQZYEAL
+p4.webp  Woodwork Jigsaw — Thijs van der Weide (stocksnap, cc0) https://stocksnap.io/photo/woodwork-jigsaw-QDKFVAIYGO
+p5.webp  People Helmet (stocksnap, cc0) https://stocksnap.io/photo/people-helmet-WYKHWRBI68
+p7.webp  Craftsman Drill — Thijs van der Weide (stocksnap, cc0) https://stocksnap.io/photo/craftsman-drill-L8IBQZYEAL
+p8.webp  Macro Drill — Travis Soule (stocksnap, cc0) https://stocksnap.io/photo/macro-drill-Z39ZXFULBC
+p20.webp  Tools Workshop — Barn Images (stocksnap, cc0) https://stocksnap.io/photo/tools-workshop-KD30XPQR0A
+p23.webp  Wrench Sockets — Jaroslaw%20Puszczy%u0144ski (stocksnap, cc0) https://stocksnap.io/photo/wrench-sockets-M07SV6AMBD
+p2.webp  Two people on ladders doing carpentry/building. — Mandt contract (wordpress, cc0) https://wordpress.org/photos/photo/5136332c7e/
+p18.webp  Beetle Buggy — Ryan McGuire (stocksnap, cc0) https://stocksnap.io/photo/beetle-buggy-A0737DFF83
 
 Фото товаров (img/tools) — Wikimedia Commons, лицензии указаны у каждого файла:
 drl-18.webp  DeWalt 20 Volt Max Cordless Drill.jpg — TaurusEmerald — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:DeWalt_20_Volt_Max_Cordless_Drill.jpg
